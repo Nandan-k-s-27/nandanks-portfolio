@@ -15,7 +15,7 @@ const EXPERIENCES: ExperienceItem[] = [
     role: 'Software Development Intern',
     company: 'Bandhan Technologies',
     location: 'Bengaluru, India',
-    period: 'April 2026 - Ongoing',
+    period: 'April 2026 - October 2026',
     badge: 'Cloud & Data Engineering',
     highlights: [
       'Designed a proof-of-concept cloud data warehouse using Azure Data Factory (ADF) and Azure Databricks to automate ingestion, transformation, and storage in a structured Bronze/Silver architecture.',
