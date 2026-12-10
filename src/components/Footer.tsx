@@ -12,7 +12,7 @@ export default function Footer() {
               Nandan K S
             </div>
             <p className="text-xs text-[var(--text-muted)]">
-              Software Engineer &bull; Full-Stack, Real-Time Systems &bull; Cloud Data Pipelines
+              Software &amp; Data Engineer &bull; Databricks, Microsoft Fabric &amp; Full-Stack Systems
             </p>
           </div>
 
@@ -24,6 +24,8 @@ export default function Footer() {
             <a href="#skills" className="animated-link">Skills</a>
             <span className="text-[var(--text-muted)]">&bull;</span>
             <a href="#projects" className="animated-link">Projects</a>
+            <span className="text-[var(--text-muted)]">&bull;</span>
+            <a href="#certifications" className="animated-link">Certifications</a>
             <span className="text-[var(--text-muted)]">&bull;</span>
             <a href="#academics" className="animated-link">Academics</a>
             <span className="text-[var(--text-muted)]">&bull;</span>

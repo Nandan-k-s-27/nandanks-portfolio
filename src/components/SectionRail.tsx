@@ -12,8 +12,9 @@ const SECTIONS: Section[] = [
   { id: 'experience', label: 'Experience', number: '02' },
   { id: 'skills', label: 'Skills', number: '03' },
   { id: 'projects', label: 'Projects', number: '04' },
-  { id: 'academics', label: 'Academics', number: '05' },
-  { id: 'contact', label: 'Contact', number: '06' },
+  { id: 'certifications', label: 'Certifications', number: '05' },
+  { id: 'academics', label: 'Academics', number: '06' },
+  { id: 'contact', label: 'Contact', number: '07' },
 ];
 
 export default function SectionRail() {
@@ -22,7 +23,7 @@ export default function SectionRail() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sectionIds = ['contact', 'academics', 'projects', 'skills', 'experience', 'about', 'home'];
+      const sectionIds = ['contact', 'academics', 'certifications', 'projects', 'skills', 'experience', 'about', 'home'];
       const scrollPos = window.scrollY + 160;
 
       for (const id of sectionIds) {

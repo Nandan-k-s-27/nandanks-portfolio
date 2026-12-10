@@ -42,23 +42,23 @@ export default function Hero() {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
               <span className="text-xs font-medium text-[var(--text-sec)]">
-                Bengaluru, India &bull; Open to Software Engineering Roles
+                Bengaluru, India &bull; Open to Data &amp; Software Engineering Roles
               </span>
             </div>
           </Sparkles>
 
           {/* Main Headline */}
           <h1 className="hero-headline">
-            Building resilient distributed systems, real-time architectures, and modern web applications.
+            Engineering cloud data lakehouses, AI-powered analytics, and resilient real-time systems.
           </h1>
 
           {/* Subtitle / Bio */}
           <p className="hero-bio">
-            I'm <strong className="text-[var(--text-primary)]">Nandan K S</strong>, a software developer and Master of Computer Applications student at{' '}
-            <strong className="text-[var(--text-primary)]">CMR Institute of Technology, Bengaluru</strong> (8.88 CGPA). Hands-on experience building production web platforms with{' '}
-            <strong className="text-[var(--text-primary)]">React, TypeScript, Node.js</strong>, low-latency streaming with{' '}
-            <strong className="text-[var(--text-primary)]">WebRTC &amp; Redis</strong>, and cloud data pipelines on{' '}
-            <strong className="text-[var(--text-primary)]">Azure Data Factory &amp; Databricks</strong>.
+            I'm <strong className="text-[var(--text-primary)]">Nandan K S</strong>, a Software &amp; Data Engineer and MCA graduate from{' '}
+            <strong className="text-[var(--text-primary)]">CMR Institute of Technology, Bengaluru</strong> (8.88 CGPA). Hands-on experience building{' '}
+            <strong className="text-[var(--text-primary)]">Azure Databricks &amp; Microsoft Fabric</strong> lakehouse pipelines,{' '}
+            <strong className="text-[var(--text-primary)]">AI agents &amp; BI analytics</strong>, and low-latency{' '}
+            <strong className="text-[var(--text-primary)]">React, Next.js &amp; WebRTC</strong> applications.
           </p>
 
           {/* Engineering Metrics Strip */}
@@ -82,7 +82,7 @@ export default function Hero() {
               <div className="stat-value">
                 <CountUp end={8.88} decimals={2} duration={1300} delay={400} /> CGPA
               </div>
-              <div className="stat-meta">CMR Institute of Tech</div>
+              <div className="stat-meta">MCA &bull; CMRIT Bengaluru</div>
             </div>
 
             <div className="stat-item">
@@ -101,12 +101,12 @@ export default function Hero() {
                 <Sparkles color="#f59e0b" className="inline-flex">
                   <Trophy size={14} className="text-[var(--accent)]" />
                 </Sparkles>
-                <span className="stat-label">Hackathons</span>
+                <span className="stat-label">Credentials</span>
               </div>
               <div className="stat-value">
-                <CountUp end={1} suffix="st" duration={800} delay={400} /> Place
+                <CountUp end={9} duration={900} delay={400} />+ Verified
               </div>
-              <div className="stat-meta">Full-Stack Development</div>
+              <div className="stat-meta">Microsoft Fabric &bull; Databricks</div>
             </div>
           </div>
 

@@ -5,14 +5,15 @@
  */
 
 const ROW_1 = [
-  'React 18', 'TypeScript', 'Node.js', 'WebRTC', 'Socket.IO',
-  'Redis', 'MongoDB', 'Express.js', 'Vite', 'Tailwind CSS',
+  'Azure Databricks', 'Unity Catalog', 'Microsoft Fabric', 'Delta Lake',
+  'Azure Data Factory', 'Power BI (TMDL/DAX)', 'Python & PySpark',
+  'ADLS Gen2', 'SQL Analytics', 'GitHub Actions',
 ];
 
 const ROW_2 = [
-  'Azure Data Factory', 'Azure Databricks', 'Delta Lake', 'Python',
-  'OpenAI Whisper', 'Google Gemini AI', 'MediaPipe', 'ADLS Gen2',
-  'MySQL', 'Git & GitHub',
+  'React 18', 'Next.js', 'TypeScript', 'Node.js', 'WebRTC',
+  'Socket.IO', 'Redis Pub/Sub', 'PostgreSQL', 'MongoDB',
+  'OpenAI Whisper', 'Google Gemini AI',
 ];
 
 function MarqueeRow({ items, reverse = false }: { items: string[]; reverse?: boolean }) {

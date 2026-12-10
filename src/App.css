@@ -1408,6 +1408,66 @@ ul {
 }
 
 /* ═══════════════════════════════════════════════════
+   CERTIFICATIONS & CREDENTIALS
+════════════════════════════════════════════════════ */
+.cert-featured-card {
+  padding: 1.75rem;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--accent-border);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.cert-featured-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.cert-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.cert-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.cert-modal {
+  width: 100%;
+  max-width: 820px;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ═══════════════════════════════════════════════════
    FOOTER
 ════════════════════════════════════════════════════ */
 .footer {
@@ -1437,6 +1497,10 @@ ul {
 
 .projects-grid .project-card:nth-child(1) { transition-delay: 0.05s; }
 .projects-grid .project-card:nth-child(2) { transition-delay: 0.18s; }
+
+.certifications-grid .cert-card:nth-child(1) { transition-delay: 0.05s; }
+.certifications-grid .cert-card:nth-child(2) { transition-delay: 0.12s; }
+.certifications-grid .cert-card:nth-child(3) { transition-delay: 0.19s; }
 
 .experience-timeline .timeline-item:nth-child(1) { transition-delay: 0.05s; }
 .experience-timeline .timeline-item:nth-child(2) { transition-delay: 0.2s; }

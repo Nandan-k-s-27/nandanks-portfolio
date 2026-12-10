@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'certifications', label: 'Certifications' },
   { id: 'academics', label: 'Academics' },
   { id: 'contact', label: 'Contact' },
 ] as const;
@@ -36,7 +37,7 @@ export default function Navbar() {
         setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / totalScroll) * 100)));
       }
 
-      const sectionIds: SectionId[] = ['contact', 'academics', 'projects', 'skills', 'experience', 'about', 'home'];
+      const sectionIds: SectionId[] = ['contact', 'academics', 'certifications', 'projects', 'skills', 'experience', 'about', 'home'];
       const scrollPos = window.scrollY + 140;
 
       for (const id of sectionIds) {

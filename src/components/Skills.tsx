@@ -10,75 +10,97 @@ interface SkillCategory {
 
 const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    title: 'Languages',
-    subtitle: 'Core programming & scripting syntax',
-    icon: <Code size={20} />,
-    skills: ['JavaScript (ES6+)', 'TypeScript', 'Python', 'Java', 'SQL', 'HTML5', 'CSS3'],
-  },
-  {
-    title: 'Frontend Engineering',
-    subtitle: 'Reactive, accessible & high-performance interfaces',
-    icon: <Layout size={20} />,
-    skills: ['React 18', 'Vite', 'Tailwind CSS', 'Web Audio API', 'Component Systems', 'Progressive Web Apps'],
-  },
-  {
-    title: 'Backend & Distributed Systems',
-    subtitle: 'Low-latency APIs & streaming communication',
-    icon: <Server size={20} />,
+    title: 'Cloud Data & Lakehouse',
+    subtitle: 'Enterprise lakehouse architecture, CDC & orchestration',
+    icon: <Cloud size={20} />,
     skills: [
+      'Azure Databricks',
+      'Unity Catalog',
+      'Microsoft Fabric',
+      'Azure Data Factory (ADF)',
+      'ADLS Gen2',
+      'Delta Lake',
+      'Apache Spark / PySpark',
+      'Lakeflow Connect & Jobs',
+      'Databricks Asset Bundles',
+    ],
+  },
+  {
+    title: 'BI, Analytics & Databases',
+    subtitle: 'Semantic modeling, SQL analytics & multi-engine persistence',
+    icon: <Database size={20} />,
+    skills: [
+      'Databricks AI/BI',
+      'SQL Analytics',
+      'Power BI (PBIP / TMDL)',
+      'DAX Measures',
+      'PostgreSQL',
+      'Azure SQL',
+      'MySQL',
+      'MongoDB Atlas',
+      'Redis',
+    ],
+  },
+  {
+    title: 'Frontend & Full-Stack',
+    subtitle: 'Modern, responsive & type-safe web applications',
+    icon: <Layout size={20} />,
+    skills: [
+      'React 18',
+      'Next.js',
+      'TypeScript',
+      'JavaScript (ES6+)',
       'Node.js',
       'Express.js',
+      'Tailwind CSS',
+      'Vite',
       'REST APIs',
-      'JWT Authentication',
+    ],
+  },
+  {
+    title: 'Real-Time & Distributed Systems',
+    subtitle: 'Low-latency P2P streaming, signaling & concurrency',
+    icon: <Server size={20} />,
+    skills: [
       'WebRTC (P2P Mesh)',
       'Socket.IO',
       'Redis (Pub/Sub)',
+      'STUN / TURN Traversal',
+      'JWT & OAuth2',
       'Rate Limiting',
+      'Schema Drift Governance',
+      'DQ Quarantine Routing',
     ],
   },
   {
-    title: 'Cloud & Data Engineering',
-    subtitle: 'Enterprise data warehouse pipelines on Azure',
-    icon: <Cloud size={20} />,
-    skills: [
-      'Azure Data Factory (ADF)',
-      'Azure Databricks',
-      'ADLS Gen2',
-      'Delta Lake',
-      'Apache Parquet',
-      'Bronze/Silver Layer Architecture',
-      'Azure Key Vault',
-      'Azure Monitor',
-      'Azure RBAC',
-    ],
-  },
-  {
-    title: 'Applied AI & NLP Pipelines',
-    subtitle: 'Local speech recognition, vision models & LLM integration',
+    title: 'AI Agents & Applied NLP',
+    subtitle: 'Autonomous research agents, LLM compilers & offline speech',
     icon: <Cpu size={20} />,
     skills: [
       'Google Gemini AI',
+      'Anthropic Claude',
       'OpenAI Whisper',
-      'Sentence Transformers',
-      'MediaPipe Face Detection',
-      'Multi-Stage NLP Pipelines',
-      'Phonetic & Fuzzy Matching',
+      'Pydantic Specs',
+      'MCP Ecosystem',
+      'MediaPipe Vision',
+      'Multi-Stage NLP',
       'Vosk STT',
     ],
   },
   {
-    title: 'Databases & Developer Tooling',
-    subtitle: 'Data persistence, orchestration & CI/CD workflows',
-    icon: <Database size={20} />,
+    title: 'Languages, DevOps & Security',
+    subtitle: 'Core languages, CI/CD automation & cloud governance',
+    icon: <Code size={20} />,
     skills: [
-      'MongoDB Atlas',
-      'MySQL',
-      'Redis',
-      'Git & GitHub',
-      'VS Code',
+      'Python',
+      'SQL',
+      'Java',
+      'Git & GitHub Actions',
+      'Azure Key Vault',
+      'Azure RBAC',
+      'Azure Monitor',
       'Vercel',
-      'Render',
-      'Inno Setup',
+      'PowerShell',
     ],
   },
 ];
@@ -92,11 +114,11 @@ export default function Skills() {
           <div>
             <h2 className="section-title !mb-2">Skills &amp; Technologies</h2>
             <p className="text-[var(--text-sec)] text-base max-w-2xl">
-              A comprehensive breakdown of languages, frameworks, cloud services, and architectures I use to build production systems.
+              A comprehensive breakdown of cloud data platforms, BI &amp; analytics tools, AI agent frameworks, and full-stack technologies I use to build production systems.
             </p>
           </div>
           <div className="text-xs font-semibold px-3 py-1.5 rounded-[var(--radius-sm)] bg-[var(--bg-card)] border border-[var(--border)] text-[var(--text-sec)] self-start md:self-auto shadow-sm">
-            30+ Core Technologies
+            45+ Core Technologies
           </div>
         </div>
 

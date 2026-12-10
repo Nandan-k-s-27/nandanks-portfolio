@@ -8,28 +8,28 @@ export default function About() {
         <div className="section-label">01 / About</div>
         <h2 className="section-title !mb-4">Engineering Profile &amp; Background</h2>
         <p className="text-[var(--text-sec)] text-base max-w-2xl mb-12">
-          Software engineer focused on resilient distributed architectures, real-time multimedia delivery, and enterprise cloud data pipelines.
+          Software &amp; Data Engineer focused on cloud data lakehouses, AI-driven analytics, and resilient real-time web systems.
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Main Narrative */}
           <div className="lg:col-span-7 space-y-4 text-[var(--text-sec)] leading-relaxed">
             <p className="text-[var(--text-primary)] text-lg font-medium">
-              I am a <strong>Software Developer</strong> and final-year MCA candidate at{' '}
+              I am a <strong>Software &amp; Data Engineer</strong> and MCA graduate from{' '}
               <strong className="text-[var(--text-primary)]">CMR Institute of Technology, Bengaluru</strong> (CGPA: 8.88),
-              with hands-on industry experience engineering high-performance systems.
+              certified as a <strong className="text-[var(--text-primary)]">Microsoft Fabric Data Engineer Associate</strong>.
             </p>
 
             <p>
-              My background focuses on <strong>modern full-stack web applications</strong> (React, TypeScript, Node.js, Express),
-              <strong> low-latency distributed streaming</strong> (WebRTC peer-to-peer delivery, Socket.IO, Redis Pub/Sub),
-              and <strong>cloud data engineering</strong> using Azure Data Factory, Azure Databricks, and Delta Lake.
+              Across internships at <strong>Bandhan Technologies</strong> and <strong>UnicornReady</strong>, I have architected
+              metadata-driven <strong>cloud data lakehouses</strong> (Azure Databricks Serverless, Unity Catalog, Azure Data Factory, Delta Lake)
+              with automated schema drift governance and data quality quarantine, alongside <strong>production full-stack applications</strong> in React, Next.js, TypeScript, and Node.js.
             </p>
 
             <p>
-              Beyond core web services, I have implemented <strong>applied AI &amp; NLP systems</strong>, ranging from
-              offline desktop voice automation with OpenAI Whisper and multi-stage phonetic matching, to integrating
-              Google Gemini AI and MediaPipe for computer vision presence tracking and automated transcript analysis.
+              I also build <strong>AI agents, BI compilers, and offline NLP systems</strong> — from compiling raw CSV/Parquet files
+              into Git-ready Power BI (PBIP/TMDL/DAX) projects and evaluating SaaS MCP readiness, to delivering 1-2s offline
+              Windows voice automation with OpenAI Whisper and real-time WebRTC platforms enhanced with Google Gemini AI.
             </p>
 
             <p>
@@ -40,34 +40,34 @@ export default function About() {
             {/* Architecture Highlights Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4">
               <div className="pillar-card">
-                <Radio className="pillar-icon" size={18} />
+                <Cloud className="pillar-icon" size={18} />
                 <div>
-                  <div className="text-xs font-bold text-[var(--text-primary)]">Real-Time &amp; Media</div>
-                  <div className="text-[11px] text-[var(--text-muted)]">WebRTC Mesh &bull; Socket.IO &bull; Redis Pub/Sub</div>
+                  <div className="text-xs font-bold text-[var(--text-primary)]">Cloud &amp; Data Lakehouse</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">Databricks &bull; Unity Catalog &bull; Fabric &bull; ADF</div>
                 </div>
               </div>
 
               <div className="pillar-card">
-                <Cloud className="pillar-icon" size={18} />
+                <Radio className="pillar-icon" size={18} />
                 <div>
-                  <div className="text-xs font-bold text-[var(--text-primary)]">Cloud Data Engineering</div>
-                  <div className="text-[11px] text-[var(--text-muted)]">Azure ADF &bull; Databricks &bull; Delta Lake</div>
+                  <div className="text-xs font-bold text-[var(--text-primary)]">Full-Stack &amp; Real-Time</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">React &bull; Next.js &bull; TypeScript &bull; WebRTC</div>
                 </div>
               </div>
 
               <div className="pillar-card">
                 <Cpu className="pillar-icon" size={18} />
                 <div>
-                  <div className="text-xs font-bold text-[var(--text-primary)]">Applied AI &amp; NLP</div>
-                  <div className="text-[11px] text-[var(--text-muted)]">Whisper &bull; Gemini AI &bull; MediaPipe</div>
+                  <div className="text-xs font-bold text-[var(--text-primary)]">AI Agents &amp; BI Analytics</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">LLM Pipelines &bull; Whisper &bull; Power BI (PBIP)</div>
                 </div>
               </div>
 
               <div className="pillar-card">
                 <ShieldCheck className="pillar-icon" size={18} />
                 <div>
-                  <div className="text-xs font-bold text-[var(--text-primary)]">Enterprise Security</div>
-                  <div className="text-[11px] text-[var(--text-muted)]">Azure RBAC &bull; Key Vault &bull; JWT Auth</div>
+                  <div className="text-xs font-bold text-[var(--text-primary)]">Governance &amp; Security</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">Schema Drift &bull; DQ Quarantine &bull; Azure RBAC</div>
                 </div>
               </div>
             </div>
@@ -103,10 +103,18 @@ export default function About() {
               </div>
 
               <div className="spec-row">
-                <span className="spec-label">Current Role</span>
+                <span className="spec-label">Recent Role</span>
                 <div className="spec-value">
                   Bandhan Technologies<br />
-                  <span className="text-xs text-[var(--accent)] font-medium">Cloud Data Engineering Intern</span>
+                  <span className="text-xs text-[var(--accent)] font-medium">Software Development Intern (Apr–Oct 2026)</span>
+                </div>
+              </div>
+
+              <div className="spec-row">
+                <span className="spec-label">Certification</span>
+                <div className="spec-value">
+                  Microsoft Certified<br />
+                  <span className="text-xs text-[var(--text-muted)]">Fabric Data Engineer Associate</span>
                 </div>
               </div>
 

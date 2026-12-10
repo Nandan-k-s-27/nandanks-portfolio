@@ -1,7 +1,9 @@
 import { useState, useRef, useEffect, type ReactNode } from 'react';
 import { GitHubIcon, ExternalLinkIcon } from './Icons';
-import { Video, Radio, Mic, Youtube } from 'lucide-react';
+import { Database, BarChart3, FileSpreadsheet, Bot, Mic, Video, Radio } from 'lucide-react';
 import TiltCard from './TiltCard';
+
+type ProjectCategory = 'all' | 'data' | 'ai' | 'realtime';
 
 interface ProjectLink {
   type: 'live' | 'github';
@@ -11,7 +13,7 @@ interface ProjectLink {
 
 interface ProjectData {
   name: string;
-  category: 'all' | 'realtime' | 'ai';
+  category: Exclude<ProjectCategory, 'all'>;
   badge: string;
   description: string;
   highlights: string[];
@@ -23,52 +25,102 @@ interface ProjectData {
 
 const PROJECTS: ProjectData[] = [
   {
-    name: 'SmartMeet',
-    category: 'realtime',
-    badge: 'Real-Time / Gemini AI / MediaPipe',
+    name: 'Databricks CDC Lakehouse',
+    category: 'data',
+    badge: 'Azure Databricks / Unity Catalog / Delta Lake',
     description:
-      'AI-enhanced video conferencing platform featuring HD WebRTC peer-to-peer streaming, automated speech-to-text transcription, real-time meeting summaries via Google Gemini AI, and computer vision presence detection.',
+      'Production-grade, metadata-driven multi-source Change Data Capture (CDC) Bronze Lakehouse running on Azure Databricks Serverless compute, governed by Unity Catalog and persisted to ADLS Gen2.',
     highlights: [
-      'WebRTC P2P HD video and audio streaming with screen sharing & low-latency text chat',
-      'Google Gemini AI integration for automated transcription and key takeaway extraction',
-      'MediaPipe face detection tracks participant presence and generates missed conversation catch-up summaries',
-      'Socket.IO signaling architecture with dynamic room orchestration',
+      'Ingests relational (Azure SQL, PostgreSQL, MySQL) and NoSQL (MongoDB) sources into Delta Lake',
+      'Granular column-level schema drift protection with automatic absorption vs. breaking-change halt',
+      'Resilient control plane with CDC checkpointing, row-level DQ quarantine, and VACUUM retention',
+      'Packaged as a Python wheel via Databricks Asset Bundles (DABs) with GitHub Actions CI/CD & Teams alerts',
     ],
-    stack: ['React 18', 'WebRTC', 'Socket.IO', 'Node.js', 'MongoDB', 'Gemini AI', 'MediaPipe'],
+    stack: ['Azure Databricks', 'Unity Catalog', 'ADLS Gen2', 'Delta Lake', 'Python', 'ADF', 'DABs', 'GitHub Actions'],
     links: [
-      { type: 'live', label: 'Live Demo', url: 'https://smartmeet-zeta.vercel.app' },
       {
         type: 'github',
         label: 'Source Code',
-        url: 'https://github.com/Nandan-k-s-27/smartmeet-ai-conference',
+        url: 'https://github.com/Nandan-k-s-27/databricks-cdc-lakehouse',
       },
     ],
     featured: true,
-    icon: <Video size={22} />,
+    icon: <Database size={22} />,
   },
   {
-    name: 'HearTogether',
-    category: 'realtime',
-    badge: 'WebRTC / Redis Pub/Sub / Research Publication',
+    name: 'E-Commerce Customer & Sales Analytics',
+    category: 'data',
+    badge: 'Databricks AI/BI / Next.js / External Embedding',
     description:
-      'Real-time collaborative audio broadcasting platform enabling a single broadcaster to stream microphone or system audio to multiple listeners synchronously via a WebRTC mesh without hardware or Bluetooth limits.',
+      'Public interactive analytics application embedding a live Databricks AI/BI (Lakeview) dashboard via server-side OAuth token exchange on Vercel — enabling full exploration without a Databricks account.',
     highlights: [
-      'Sub-second latency WebRTC P2P multi-listener audio distribution with STUN/TURN traversal',
-      'Redis-backed session management, pub/sub messaging, and distributed rate limiting',
-      'Google OAuth with JWT sessions, live emoji reactions, and synchronous host-listener chat',
-      'Published academic paper in IJARETY Journal (Impact Factor: 8.152)',
+      'Server-side Next.js App Router token broker executing OAuth client_credentials & scoped token exchange',
+      'Exposes all 5 interactive dashboard pages with global filters, executive KPIs, and delivery SLAs',
+      'Backed by Unity Catalog and Delta Lake as the single source of truth with zero credential exposure',
     ],
-    stack: ['React 18', 'Vite', 'Tailwind CSS', 'WebRTC', 'Socket.IO', 'Redis', 'Node.js', 'Express'],
+    stack: ['Databricks AI/BI', 'Unity Catalog', 'Delta Lake', 'Next.js', 'TypeScript', 'OAuth2', 'Vercel'],
     links: [
-      { type: 'live', label: 'Live Demo', url: 'https://hear-together-ten.vercel.app/' },
+      {
+        type: 'live',
+        label: 'Live Dashboard',
+        url: 'https://ecommerce-customer-sales-analytics.vercel.app',
+      },
       {
         type: 'github',
         label: 'Source Code',
-        url: 'https://github.com/Nandan-k-s-27/HearTogether',
+        url: 'https://github.com/Nandan-k-s-27/ecommerce-customer-sales-analytics',
       },
     ],
     featured: true,
-    icon: <Radio size={22} />,
+    icon: <BarChart3 size={22} />,
+  },
+  {
+    name: 'CSV-to-PBIP Compiler Agent',
+    category: 'data',
+    badge: 'AI Agent / Power BI (PBIP) / TMDL & DAX',
+    description:
+      'AI agent that profiles CSV, TSV, or Parquet datasets and compiles them into a validated, Git-ready Power BI Project (PBIP) with a star-schema TMDL semantic model, DAX measures, and PBIR report.',
+    highlights: [
+      'Enforces a strict Spec → Compiler → Validator architecture so LLMs never emit raw TMDL/PBIR JSON',
+      'Deterministic profiler with PII masking feeds Pydantic JSON specs to specialized LLM agents',
+      'Automated validation gate checks schema, TMDL integrity, DAX linting, and layout with retry loop',
+    ],
+    stack: ['Python', 'Pydantic', 'Power BI PBIP', 'TMDL', 'DAX', 'PBIR', 'Anthropic API'],
+    links: [
+      {
+        type: 'github',
+        label: 'Source Code',
+        url: 'https://github.com/Nandan-k-s-27/csv-to-pbip',
+      },
+    ],
+    icon: <FileSpreadsheet size={22} />,
+  },
+  {
+    name: 'Toolkit Readiness Research Agent',
+    category: 'ai',
+    badge: 'Autonomous AI Agent / MCP / Gemini AI',
+    description:
+      'Autonomous research agent evaluating 100 SaaS applications for AI agent toolkit readiness — scoring API access, authentication methods, MCP availability, and buildability with verbatim evidence grounding.',
+    highlights: [
+      'Evaluated 100 SaaS platforms: identified 76 buildable today and 62 existing MCP implementations',
+      '73 of 100 quotes string-matched verbatim against official documentation for auditability',
+      'Benchmarked against 30 hand-labeled ground-truth apps with GitHub Actions single-app workflow',
+    ],
+    stack: ['Python', 'Google Gemini AI', 'MCP', 'GitHub Actions', 'Interactive Dashboard', 'Vercel'],
+    links: [
+      {
+        type: 'live',
+        label: 'Live Platform',
+        url: 'https://toolkit-readiness-agent.vercel.app',
+      },
+      {
+        type: 'github',
+        label: 'Source Code',
+        url: 'https://github.com/Nandan-k-s-27/toolkit-readiness-agent',
+      },
+    ],
+    featured: true,
+    icon: <Bot size={22} />,
   },
   {
     name: 'VARNA Voice Assistant',
@@ -98,31 +150,63 @@ const PROJECTS: ProjectData[] = [
     icon: <Mic size={22} />,
   },
   {
-    name: 'YouTube AI Analyzer',
-    category: 'ai',
-    badge: 'Python / Gemini AI / Mermaid Mindmaps',
+    name: 'HearTogether',
+    category: 'realtime',
+    badge: 'WebRTC / Redis Pub/Sub / Research Publication',
     description:
-      'Video comprehension and analysis pipeline transforming YouTube videos into structured summaries, interactive Mermaid mind maps, and automated knowledge check quizzes using Google Gemini AI.',
+      'Real-time collaborative audio broadcasting platform enabling a single broadcaster to stream microphone or system audio to multiple listeners synchronously via a WebRTC mesh without hardware or Bluetooth limits.',
     highlights: [
-      'Configurable AI summary depth (10% to 50%) with key insight extraction',
-      'Automatic mind map generation rendered directly as interactive Mermaid diagrams',
-      'Quiz generator with automated answer evaluation from transcript content',
-      'Companion Chrome extension for direct one-click in-browser analysis',
+      'Sub-second latency WebRTC P2P multi-listener audio distribution with STUN/TURN traversal',
+      'Redis-backed session management, pub/sub messaging, and distributed rate limiting',
+      'Google OAuth with JWT sessions, live emoji reactions, and synchronous host-listener chat',
+      'Published academic paper in IJARETY Journal (Impact Factor: 8.152)',
     ],
-    stack: ['Python', 'Flask', 'Google Gemini AI', 'yt-dlp', 'SQLite', 'Socket.IO', 'Mermaid.js'],
+    stack: ['React 18', 'Vite', 'Tailwind CSS', 'WebRTC', 'Socket.IO', 'Redis', 'Node.js', 'Express'],
     links: [
+      { type: 'live', label: 'Live Demo', url: 'https://hear-together-ten.vercel.app/' },
       {
         type: 'github',
         label: 'Source Code',
-        url: 'https://github.com/Nandan-k-s-27/youtube-ai-analyzer',
+        url: 'https://github.com/Nandan-k-s-27/HearTogether',
       },
     ],
-    icon: <Youtube size={22} />,
+    featured: true,
+    icon: <Radio size={22} />,
+  },
+  {
+    name: 'SmartMeet',
+    category: 'realtime',
+    badge: 'Real-Time / Gemini AI / MediaPipe',
+    description:
+      'AI-enhanced video conferencing platform featuring HD WebRTC peer-to-peer streaming, automated speech-to-text transcription, real-time meeting summaries via Google Gemini AI, and computer vision presence detection.',
+    highlights: [
+      'WebRTC P2P HD video and audio streaming with screen sharing & low-latency text chat',
+      'Google Gemini AI integration for automated transcription and key takeaway extraction',
+      'MediaPipe face detection tracks participant presence and generates missed conversation catch-up summaries',
+      'Socket.IO signaling architecture with dynamic room orchestration',
+    ],
+    stack: ['React 18', 'WebRTC', 'Socket.IO', 'Node.js', 'MongoDB', 'Gemini AI', 'MediaPipe'],
+    links: [
+      { type: 'live', label: 'Live Demo', url: 'https://smartmeet-zeta.vercel.app' },
+      {
+        type: 'github',
+        label: 'Source Code',
+        url: 'https://github.com/Nandan-k-s-27/smartmeet-ai-conference',
+      },
+    ],
+    icon: <Video size={22} />,
   },
 ];
 
+const FILTER_TABS: { id: ProjectCategory; label: string }[] = [
+  { id: 'all', label: `All (${PROJECTS.length})` },
+  { id: 'data', label: 'Data & BI' },
+  { id: 'ai', label: 'AI & Agents' },
+  { id: 'realtime', label: 'Real-Time & Web' },
+];
+
 export default function Projects() {
-  const [activeFilter, setActiveFilter] = useState<'all' | 'realtime' | 'ai'>('all');
+  const [activeFilter, setActiveFilter] = useState<ProjectCategory>('all');
   const filterGroupRef = useRef<HTMLDivElement>(null);
   const filterBtnRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const [filterPillStyle, setFilterPillStyle] = useState<{ left: number; width: number } | null>(null);
@@ -161,7 +245,7 @@ export default function Projects() {
           <div>
             <h2 className="section-title !mb-2">Featured Systems &amp; Applications</h2>
             <p className="text-[var(--text-sec)] text-base max-w-2xl">
-              Production architectures engineered from scratch, ranging from real-time WebRTC audio/video broadcasting to offline voice automation and AI analysis pipelines.
+              Production systems engineered from scratch — spanning Azure Databricks CDC lakehouses, AI-driven BI compilers, autonomous research agents, and real-time WebRTC platforms.
             </p>
           </div>
 
@@ -180,48 +264,23 @@ export default function Projects() {
                 aria-hidden="true"
               />
             )}
-            <button
-              ref={(el) => {
-                if (el) filterBtnRefs.current.set('all', el);
-                else filterBtnRefs.current.delete('all');
-              }}
-              onClick={() => setActiveFilter('all')}
-              className={`relative z-10 px-3 py-1.5 rounded-[var(--radius-sm)] text-xs font-semibold transition-colors shrink-0 ${
-                activeFilter === 'all'
-                  ? 'text-[var(--text-primary)]'
-                  : 'text-[var(--text-sec)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              All Projects ({PROJECTS.length})
-            </button>
-            <button
-              ref={(el) => {
-                if (el) filterBtnRefs.current.set('realtime', el);
-                else filterBtnRefs.current.delete('realtime');
-              }}
-              onClick={() => setActiveFilter('realtime')}
-              className={`relative z-10 px-3 py-1.5 rounded-[var(--radius-sm)] text-xs font-semibold transition-colors shrink-0 ${
-                activeFilter === 'realtime'
-                  ? 'text-[var(--text-primary)]'
-                  : 'text-[var(--text-sec)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              Real-Time &amp; Media
-            </button>
-            <button
-              ref={(el) => {
-                if (el) filterBtnRefs.current.set('ai', el);
-                else filterBtnRefs.current.delete('ai');
-              }}
-              onClick={() => setActiveFilter('ai')}
-              className={`relative z-10 px-3 py-1.5 rounded-[var(--radius-sm)] text-xs font-semibold transition-colors shrink-0 ${
-                activeFilter === 'ai'
-                  ? 'text-[var(--text-primary)]'
-                  : 'text-[var(--text-sec)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              AI &amp; Systems
-            </button>
+            {FILTER_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                ref={(el) => {
+                  if (el) filterBtnRefs.current.set(tab.id, el);
+                  else filterBtnRefs.current.delete(tab.id);
+                }}
+                onClick={() => setActiveFilter(tab.id)}
+                className={`relative z-10 px-3 py-1.5 rounded-[var(--radius-sm)] text-xs font-semibold transition-colors shrink-0 ${
+                  activeFilter === tab.id
+                    ? 'text-[var(--text-primary)]'
+                    : 'text-[var(--text-sec)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
 

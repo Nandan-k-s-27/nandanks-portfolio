@@ -4,9 +4,9 @@ import Sparkles from './Sparkles';
 
 export default function PublicationAndEducation() {
   return (
-    <section className="section section-alt" id="academics">
+    <section className="section" id="academics">
       <div className="container">
-        <div className="section-label">05 / Academics &amp; Research</div>
+        <div className="section-label">06 / Academics &amp; Research</div>
         <h2 className="section-title !mb-4">Research, Education &amp; Honors</h2>
         <p className="text-[var(--text-sec)] text-base max-w-2xl mb-12">
           Academic foundation, peer-reviewed research in distributed audio streaming, and competitive hackathon achievements.
@@ -193,30 +193,11 @@ export default function PublicationAndEducation() {
                 </div>
                 <div className="space-y-1">
                   <span className="text-sm font-bold text-[var(--text-primary)]">
-                    Competitive Coding &amp; Hackathons
+                    Competitive Coding &amp; National Challenges
                   </span>
                   <p className="text-xs text-[var(--text-sec)] leading-relaxed">
-                    Participated in <strong>ByteBattle 2026</strong> (InfoTechiezz via Unstop) and <strong>Tata Elxsi's Teleport Season 3 Hackathon</strong> for collaborative algorithmic problem solving.
+                    Participated in <strong>Tata Elxsi&apos;s TelipOrt Season 3</strong>, <strong>The GPT Challenge</strong> (Singularity), and <strong>ByteBattle 2026</strong> for collaborative AI and algorithmic problem solving.
                   </p>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg-card)] flex items-start gap-3.5 shadow-sm">
-                <div className="p-2 rounded-[var(--radius-sm)] bg-purple-50 text-purple-600 border border-purple-200 dark:bg-purple-950/30 dark:text-purple-400 dark:border-purple-800/30 shrink-0 mt-0.5">
-                  <Award size={18} />
-                </div>
-                <div className="space-y-1">
-                  <span className="text-sm font-bold text-[var(--text-primary)]">
-                    Professional Certifications
-                  </span>
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    <span className="text-xs px-2.5 py-1 rounded-[var(--radius-sm)] bg-[var(--badge-bg)] border border-[var(--badge-border)] text-[var(--badge-text)] font-medium">
-                      Java Programming &bull; Udemy
-                    </span>
-                    <span className="text-xs px-2.5 py-1 rounded-[var(--radius-sm)] bg-[var(--badge-bg)] border border-[var(--badge-border)] text-[var(--badge-text)] font-medium">
-                      Machine Learning &bull; Infosys Springboard
-                    </span>
-                  </div>
                 </div>
               </div>
             </div>
@@ -226,7 +207,7 @@ export default function PublicationAndEducation() {
 
       {/* Organic Curved Wave Transition into Contact Section */}
       <div className="section-divider-wave" aria-hidden="true">
-        <svg viewBox="0 0 1440 64" fill="none" preserveAspectRatio="none" className="text-[var(--bg-primary)]">
+        <svg viewBox="0 0 1440 64" fill="none" preserveAspectRatio="none" className="text-[var(--bg-secondary)]">
           <path
             d="M0,24 C240,56 480,8 720,32 C960,56 1200,16 1440,28 L1440,64 L0,64 Z"
             fill="currentColor"
