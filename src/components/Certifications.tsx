@@ -93,7 +93,7 @@ const CERTIFICATES: CertificateItem[] = [
   },
   {
     id: 'tata-elxsi',
-    title: 'TelipOrt Season 3 — Innovation Challenge',
+    title: 'TelipOrt Season 3: Innovation Challenge',
     issuer: 'Tata Elxsi',
     date: 'Jun 15, 2026',
     category: 'challenges',

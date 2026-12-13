@@ -43,7 +43,7 @@ const EXPERIENCES: ExperienceItem[] = [
     location: 'Bengaluru, India (Remote)',
     period: 'January 2026 - April 2026',
     badge: 'Full-Stack Web Engineering',
-    project: 'IPF NGO Job Portal — Role-Based Workforce & Hiring Platform',
+    project: 'IPF NGO Job Portal - Role-Based Workforce & Hiring Platform',
     highlights: [
       'Built a full-stack, multi-role job portal (Admin, Ambassador, Job Seeker) using Node.js, Express 5, MongoDB/Mongoose, and a modular Vanilla JavaScript/HTML5/CSS3 single-page application.',
       'Engineered a moderated hiring workflow with JWT authentication, bcrypt password hashing, role-based access control (RBAC), and workflow guards governing account approval, job moderation, and multi-stage application reviews.',
@@ -128,9 +128,9 @@ export default function Experience() {
 
                 {item.project && (
                   <div className="mt-3 mb-1 px-3 py-2 rounded-[var(--radius-sm)] bg-[var(--badge-bg)] border border-[var(--badge-border)] text-sm text-[var(--text-primary)] font-medium">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)] mr-2">
-                      Project
-                    </span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)] mr-1.5">
+                      Project:
+                    </span>{' '}
                     {item.project}
                   </div>
                 )}

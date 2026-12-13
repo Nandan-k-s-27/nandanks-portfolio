@@ -27,7 +27,7 @@ export default function About() {
             </p>
 
             <p>
-              I also build <strong>AI agents, BI compilers, and offline NLP systems</strong> — from compiling raw CSV/Parquet files
+              I also build <strong>AI agents, BI compilers, and offline NLP systems</strong>, from compiling raw CSV/Parquet files
               into Git-ready Power BI (PBIP/TMDL/DAX) projects and evaluating SaaS MCP readiness, to delivering 1-2s offline
               Windows voice automation with OpenAI Whisper and real-time WebRTC platforms enhanced with Google Gemini AI.
             </p>
@@ -106,7 +106,7 @@ export default function About() {
                 <span className="spec-label">Recent Role</span>
                 <div className="spec-value">
                   Bandhan Technologies<br />
-                  <span className="text-xs text-[var(--accent)] font-medium">Software Development Engineer Intern (Apr–Oct 2026)</span>
+                  <span className="text-xs text-[var(--accent)] font-medium">Software Development Engineer Intern (Apr - Oct 2026)</span>
                 </div>
               </div>
 

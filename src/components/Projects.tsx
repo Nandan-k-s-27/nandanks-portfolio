@@ -52,7 +52,7 @@ const PROJECTS: ProjectData[] = [
     category: 'data',
     badge: 'Databricks AI/BI / Next.js / External Embedding',
     description:
-      'Public interactive analytics application embedding a live Databricks AI/BI (Lakeview) dashboard via server-side OAuth token exchange on Vercel — enabling full exploration without a Databricks account.',
+      'Public interactive analytics application embedding a live Databricks AI/BI (Lakeview) dashboard via server-side OAuth token exchange on Vercel, enabling full exploration without a Databricks account.',
     highlights: [
       'Server-side Next.js App Router token broker executing OAuth client_credentials & scoped token exchange',
       'Exposes all 5 interactive dashboard pages with global filters, executive KPIs, and delivery SLAs',
@@ -100,7 +100,7 @@ const PROJECTS: ProjectData[] = [
     category: 'ai',
     badge: 'Autonomous AI Agent / MCP / Gemini AI',
     description:
-      'Autonomous research agent evaluating 100 SaaS applications for AI agent toolkit readiness — scoring API access, authentication methods, MCP availability, and buildability with verbatim evidence grounding.',
+      'Autonomous research agent evaluating 100 SaaS applications for AI agent toolkit readiness, scoring API access, authentication methods, MCP availability, and buildability with verbatim evidence grounding.',
     highlights: [
       'Evaluated 100 SaaS platforms: identified 76 buildable today and 62 existing MCP implementations',
       '73 of 100 quotes string-matched verbatim against official documentation for auditability',
@@ -245,7 +245,7 @@ export default function Projects() {
           <div>
             <h2 className="section-title !mb-2">Featured Systems &amp; Applications</h2>
             <p className="text-[var(--text-sec)] text-base max-w-2xl">
-              Production systems engineered from scratch — spanning Azure Databricks CDC lakehouses, AI-driven BI compilers, autonomous research agents, and real-time WebRTC platforms.
+              Production systems engineered from scratch, spanning Azure Databricks CDC lakehouses, AI-driven BI compilers, autonomous research agents, and real-time WebRTC platforms.
             </p>
           </div>
 
