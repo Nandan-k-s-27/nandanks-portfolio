@@ -106,7 +106,7 @@ export default function About() {
                 <span className="spec-label">Recent Role</span>
                 <div className="spec-value">
                   Bandhan Technologies<br />
-                  <span className="text-xs text-[var(--accent)] font-medium">Software Development Intern (Apr–Oct 2026)</span>
+                  <span className="text-xs text-[var(--accent)] font-medium">Software Development Engineer Intern (Apr–Oct 2026)</span>
                 </div>
               </div>
 

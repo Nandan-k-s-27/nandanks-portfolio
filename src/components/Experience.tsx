@@ -6,19 +6,20 @@ interface ExperienceItem {
   location: string;
   period: string;
   badge: string;
+  project?: string;
   highlights: string[];
   skills: string[];
 }
 
 const EXPERIENCES: ExperienceItem[] = [
   {
-    role: 'Software Development Intern',
+    role: 'Software Development Engineer Intern',
     company: 'Bandhan Technologies',
     location: 'Bengaluru, India',
     period: 'April 2026 - October 2026',
     badge: 'Cloud & Data Engineering',
     highlights: [
-      'Designed a proof-of-concept cloud data warehouse using Azure Data Factory (ADF) and Azure Databricks to automate ingestion, transformation, and storage in a structured Bronze/Silver architecture.',
+      'Designed a cloud data warehouse using Azure Data Factory (ADF) and Azure Databricks to automate ingestion, transformation, and storage in a structured Bronze/Silver architecture.',
       'Defined weekday incremental and weekend full-load extraction pipelines using watermark columns and change-tracking mechanisms orchestrated via scheduled ADF triggers.',
       'Built Databricks notebooks for schema validation, file format standardization (Parquet / Delta Lake), data quality checks, and partitioning optimization on Azure Data Lake Storage Gen2 (ADLS Gen2).',
       'Implemented logging, automated retry mechanisms, and failure alerts to support reliable pipeline monitoring through Azure Monitor and Databricks job telemetry.',
@@ -37,24 +38,39 @@ const EXPERIENCES: ExperienceItem[] = [
     ],
   },
   {
-    role: 'Full Stack Developer Intern',
+    role: 'Software Development Engineer Intern',
     company: 'UnicornReady',
     location: 'Bengaluru, India (Remote)',
     period: 'January 2026 - April 2026',
     badge: 'Full-Stack Web Engineering',
+    project: 'IPF NGO Job Portal — Role-Based Workforce & Hiring Platform',
     highlights: [
-      'Developed and shipped full-stack web features in a remote agile sprint environment, building responsive frontend interfaces in React and robust RESTful API endpoints in Node.js/Express.',
-      'Collaborated closely with engineering teammates during sprint planning and code reviews, ensuring modular component architecture and adherence to performance standards.',
-      'Integrated external service APIs and optimized database queries, ensuring reliable data delivery across client and server tiers.',
+      'Built a full-stack, multi-role job portal (Admin, Ambassador, Job Seeker) using Node.js, Express 5, MongoDB/Mongoose, and a modular Vanilla JavaScript/HTML5/CSS3 single-page application.',
+      'Engineered a moderated hiring workflow with JWT authentication, bcrypt password hashing, role-based access control (RBAC), and workflow guards governing account approval, job moderation, and multi-stage application reviews.',
+      'Implemented secure resume uploads (PDF, DOC, DOCX) using Multer memory storage and AWS S3 object storage with MIME-type and file-extension validation plus drag-and-drop UI support.',
+      'Optimized backend and database performance by replacing N+1 applicant-count queries with MongoDB aggregation pipelines, adding compound indexes, and using atomic status updates with server-side pagination and debounced search.',
+      'Hardened security and reliability with Helmet HTTP headers, tiered API/auth rate limiting, CORS allowlisting, XSS output escaping, graceful shutdown handling, and automated unit/API tests using Node.js (node:test).',
+      'Structured for cloud deployment across Render (backend API + health checks), Cloudflare Pages (frontend), MongoDB Atlas, and AWS S3.',
     ],
     skills: [
-      'React',
-      'TypeScript',
       'Node.js',
       'Express.js',
+      'MongoDB',
+      'Mongoose (or NoSQL)',
+      'JavaScript',
+      'HTML5',
+      'Cascading Style Sheets (CSS)',
       'REST APIs',
-      'Agile / Scrum',
-      'Git & GitHub',
+      'JSON Web Token (JWT)',
+      'Amazon S3',
+      'Role-Based Access Control (RBAC)',
+      'Web Application Security',
+      'Full-Stack Development',
+      'Back-End Web Development',
+      'Database Design',
+      'Software Testing',
+      'Git',
+      'GitHub',
     ],
   },
 ];
@@ -109,6 +125,15 @@ export default function Experience() {
                     </span>
                   </div>
                 </div>
+
+                {item.project && (
+                  <div className="mt-3 mb-1 px-3 py-2 rounded-[var(--radius-sm)] bg-[var(--badge-bg)] border border-[var(--badge-border)] text-sm text-[var(--text-primary)] font-medium">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)] mr-2">
+                      Project
+                    </span>
+                    {item.project}
+                  </div>
+                )}
 
                 <ul className="space-y-2.5 my-4">
                   {item.highlights.map((point) => (
