@@ -49,8 +49,7 @@ const EXPERIENCES: ExperienceItem[] = [
       'Engineered a moderated hiring workflow with JWT authentication, bcrypt password hashing, role-based access control (RBAC), and workflow guards governing account approval, job moderation, and multi-stage application reviews.',
       'Implemented secure resume uploads (PDF, DOC, DOCX) using Multer memory storage and AWS S3 object storage with MIME-type and file-extension validation plus drag-and-drop UI support.',
       'Optimized backend and database performance by replacing N+1 applicant-count queries with MongoDB aggregation pipelines, adding compound indexes, and using atomic status updates with server-side pagination and debounced search.',
-      'Hardened security and reliability with Helmet HTTP headers, tiered API/auth rate limiting, CORS allowlisting, XSS output escaping, graceful shutdown handling, and automated unit/API tests using Node.js (node:test).',
-      'Structured for cloud deployment across Render (backend API + health checks), Cloudflare Pages (frontend), MongoDB Atlas, and AWS S3.',
+      'Hardened security and reliability with Helmet HTTP headers, tiered API/auth rate limiting, CORS allowlisting, XSS output escaping, graceful shutdown handling, and automated unit/API tests using Node.js.',
     ],
     skills: [
       'Node.js',
