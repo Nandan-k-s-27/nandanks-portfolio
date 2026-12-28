@@ -1445,6 +1445,26 @@ ul {
   box-shadow: var(--shadow-md);
 }
 
+.cert-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+.cert-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.cert-thumb:hover { border-color: var(--accent); }
+
+a.stat-item { color: inherit; text-decoration: none; }
+a.stat-item:hover .stat-meta { color: var(--accent); }
+
 .cert-modal-backdrop {
   position: fixed;
   inset: 0;

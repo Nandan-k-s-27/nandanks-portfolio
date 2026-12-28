@@ -96,7 +96,7 @@ export default function Hero() {
               <div className="stat-meta">IJARETY (Impact: 8.152)</div>
             </div>
 
-            <div className="stat-item">
+            <a href="#certifications" className="stat-item">
               <div className="flex items-center gap-1.5 text-[var(--text-muted)] mb-1">
                 <Sparkles color="#f59e0b" className="inline-flex">
                   <Trophy size={14} className="text-[var(--accent)]" />
@@ -107,7 +107,7 @@ export default function Hero() {
                 <CountUp end={10} duration={900} delay={400} />+ Verified
               </div>
               <div className="stat-meta">Microsoft Fabric &bull; Databricks</div>
-            </div>
+            </a>
           </div>
 
           {/* CTA Actions & Social Links */}

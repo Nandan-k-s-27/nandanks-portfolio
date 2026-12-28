@@ -14,6 +14,7 @@ interface CertificateItem {
   assetPath: string;
   assetType: 'image' | 'pdf';
   featured?: boolean;
+  verifyUrl?: string;
   tags: string[];
 }
 
@@ -29,6 +30,7 @@ const CERTIFICATES: CertificateItem[] = [
     assetPath: '/certificates/microsoft-fabric-analytics-engineer.png',
     assetType: 'image',
     featured: true,
+    verifyUrl: 'https://learn.microsoft.com/en-us/users/nandanks-3520/credentials/d4e5675868d7cea6',
     tags: ['Microsoft Fabric', 'Analytics Engineering', 'Associate'],
   },
   {
@@ -42,6 +44,7 @@ const CERTIFICATES: CertificateItem[] = [
     assetPath: '/certificates/microsoft-fabric-data-engineer.jpg',
     assetType: 'image',
     featured: true,
+    verifyUrl: 'https://learn.microsoft.com/en-us/users/nandanks-9111/credentials/446b568be0d7fb59',
     tags: ['Microsoft Fabric', 'Lakehouse', 'Data Engineering', 'Associate'],
   },
   {
@@ -221,6 +224,18 @@ export default function Certifications() {
                     </span>
                   ))}
                 </div>
+
+                {featuredCert.verifyUrl && (
+                  <a
+                    href={featuredCert.verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline"
+                  >
+                    <ExternalLink size={14} />
+                    <span>Verify on Microsoft Learn</span>
+                  </a>
+                )}
               </div>
 
               <div className="flex items-center gap-4 shrink-0">
@@ -250,6 +265,16 @@ export default function Certifications() {
         <div className="certifications-grid">
           {gridCerts.map((cert) => (
             <div key={cert.id} className="cert-card">
+              {cert.assetType === 'image' && (
+                <button
+                  type="button"
+                  onClick={() => setPreviewCert(cert)}
+                  className="cert-thumb"
+                  aria-label={`Preview ${cert.title}`}
+                >
+                  <img src={cert.assetPath} alt="" loading="lazy" />
+                </button>
+              )}
               <div className="flex items-start justify-between gap-3 mb-3">
                 <div className="p-2 rounded-[var(--radius-sm)] bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--accent-border)] shrink-0">
                   <Award size={18} />
