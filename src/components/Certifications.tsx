@@ -19,6 +19,19 @@ interface CertificateItem {
 
 const CERTIFICATES: CertificateItem[] = [
   {
+    id: 'ms-fabric-analytics',
+    title: 'Microsoft Certified: Fabric Analytics Engineer Associate',
+    issuer: 'Microsoft',
+    date: 'Dec 22, 2026',
+    validUntil: 'Dec 23, 2027',
+    credentialId: 'D4E5675868D7CEA6',
+    category: 'cloud',
+    assetPath: '/certificates/microsoft-fabric-analytics-engineer.png',
+    assetType: 'image',
+    featured: true,
+    tags: ['Microsoft Fabric', 'Analytics Engineering', 'Associate'],
+  },
+  {
     id: 'ms-fabric',
     title: 'Microsoft Certified: Fabric Data Engineer Associate',
     issuer: 'Microsoft',
@@ -127,7 +140,7 @@ export default function Certifications() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [previewCert]);
 
-  const featuredCert = CERTIFICATES.find((c) => c.featured);
+  const featuredCerts = CERTIFICATES.filter((c) => c.featured);
   const gridCerts = CERTIFICATES.filter(
     (c) => !c.featured && (filter === 'all' || c.category === filter)
   );
@@ -169,8 +182,8 @@ export default function Certifications() {
         </div>
 
         {/* Flagship Microsoft Certification Spotlight */}
-        {featuredCert && (filter === 'all' || filter === 'cloud') && (
-          <div className="cert-featured-card mb-8">
+        {(filter === 'all' || filter === 'cloud') && featuredCerts.map((featuredCert) => (
+          <div key={featuredCert.id} className="cert-featured-card mb-8">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div className="space-y-3 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
@@ -231,7 +244,7 @@ export default function Certifications() {
               </div>
             </div>
           </div>
-        )}
+        ))}
 
         {/* Certificates Grid */}
         <div className="certifications-grid">

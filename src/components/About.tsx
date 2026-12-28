@@ -16,8 +16,9 @@ export default function About() {
           <div className="lg:col-span-7 space-y-4 text-[var(--text-sec)] leading-relaxed">
             <p className="text-[var(--text-primary)] text-lg font-medium">
               I am a <strong>Software &amp; Data Engineer</strong> and MCA graduate from{' '}
-              <strong className="text-[var(--text-primary)]">CMR Institute of Technology, Bengaluru</strong> (CGPA: 8.88),
-              certified as a <strong className="text-[var(--text-primary)]">Microsoft Fabric Data Engineer Associate</strong>.
+              <strong className="text-[var(--text-primary)]">CMR Institute of Technology, Bengaluru</strong> (CGPA: 8.84),
+              certified as a <strong className="text-[var(--text-primary)]">Microsoft Fabric Data Engineer</strong> and{' '}
+              <strong className="text-[var(--text-primary)]">Fabric Analytics Engineer Associate</strong>.
             </p>
 
             <p>
@@ -97,7 +98,7 @@ export default function About() {
               <div className="spec-row">
                 <span className="spec-label">Education</span>
                 <div className="spec-value">
-                  MCA (8.88 CGPA) &bull; CMRIT<br />
+                  MCA (8.84 CGPA) &bull; CMRIT<br />
                   <span className="text-xs text-[var(--text-muted)]">BCA (7.93 CGPA) &bull; GFGC</span>
                 </div>
               </div>
@@ -114,7 +115,7 @@ export default function About() {
                 <span className="spec-label">Certification</span>
                 <div className="spec-value">
                   Microsoft Certified<br />
-                  <span className="text-xs text-[var(--text-muted)]">Fabric Data Engineer Associate</span>
+                  <span className="text-xs text-[var(--text-muted)]">Fabric Data &amp; Analytics Engineer Associate</span>
                 </div>
               </div>
 

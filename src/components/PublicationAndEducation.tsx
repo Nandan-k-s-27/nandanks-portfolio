@@ -110,7 +110,7 @@ export default function PublicationAndEducation() {
                   <span className="px-2.5 py-0.5 text-xs font-semibold rounded-[var(--radius-sm)] bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--accent-border)]">
                     2024 - 2026
                   </span>
-                  <span className="cgpa-pill">CGPA: 8.88 / 10</span>
+                  <span className="cgpa-pill">CGPA: 8.84 / 10</span>
                 </div>
                 <h4 className="text-lg font-bold text-[var(--text-primary)]">
                   Master of Computer Applications (MCA)

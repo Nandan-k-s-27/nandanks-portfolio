@@ -55,7 +55,7 @@ export default function Hero() {
           {/* Subtitle / Bio */}
           <p className="hero-bio">
             I'm <strong className="text-[var(--text-primary)]">Nandan K S</strong>, a Software &amp; Data Engineer and MCA graduate from{' '}
-            <strong className="text-[var(--text-primary)]">CMR Institute of Technology, Bengaluru</strong> (8.88 CGPA). Hands-on experience building{' '}
+            <strong className="text-[var(--text-primary)]">CMR Institute of Technology, Bengaluru</strong> (8.84 CGPA). Hands-on experience building{' '}
             <strong className="text-[var(--text-primary)]">Azure Databricks &amp; Microsoft Fabric</strong> lakehouse pipelines,{' '}
             <strong className="text-[var(--text-primary)]">AI agents &amp; BI analytics</strong>, and low-latency{' '}
             <strong className="text-[var(--text-primary)]">React, Next.js &amp; WebRTC</strong> applications.
@@ -80,7 +80,7 @@ export default function Hero() {
                 <span className="stat-label">Academics</span>
               </div>
               <div className="stat-value">
-                <CountUp end={8.88} decimals={2} duration={1300} delay={400} /> CGPA
+                <CountUp end={8.84} decimals={2} duration={1300} delay={400} /> CGPA
               </div>
               <div className="stat-meta">MCA &bull; CMRIT Bengaluru</div>
             </div>
