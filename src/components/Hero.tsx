@@ -104,7 +104,7 @@ export default function Hero() {
                 <span className="stat-label">Credentials</span>
               </div>
               <div className="stat-value">
-                <CountUp end={9} duration={900} delay={400} />+ Verified
+                <CountUp end={10} duration={900} delay={400} />+ Verified
               </div>
               <div className="stat-meta">Microsoft Fabric &bull; Databricks</div>
             </div>
