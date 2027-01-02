@@ -12,13 +12,41 @@ interface CertificateItem {
   credentialId?: string;
   validUntil?: string;
   assetPath: string;
-  assetType: 'image' | 'pdf';
+  assetType: 'image' | 'pdf' | 'badge';
   featured?: boolean;
   verifyUrl?: string;
   tags: string[];
 }
 
 const CERTIFICATES: CertificateItem[] = [
+  {
+    id: 'ms-sql-ai-dev',
+    title: 'Microsoft Certified: SQL AI Developer Associate',
+    issuer: 'Microsoft',
+    date: 'Jan 1, 2027',
+    validUntil: 'Jan 2, 2028',
+    credentialId: '931D11776D03EC9',
+    category: 'cloud',
+    assetPath: '/certificates/microsoft-certified-associate-badge.svg',
+    assetType: 'badge',
+    featured: true,
+    verifyUrl: 'https://learn.microsoft.com/en-us/users/nandanks-3520/credentials/931d11776d03ec9',
+    tags: ['Azure SQL', 'SQL AI', 'Database Solutions', 'Associate'],
+  },
+  {
+    id: 'ms-databricks-de',
+    title: 'Microsoft Certified: Azure Databricks Data Engineer Associate',
+    issuer: 'Microsoft',
+    date: 'Dec 30, 2026',
+    validUntil: 'Dec 31, 2027',
+    credentialId: '2FDD7332FCF9767C',
+    category: 'cloud',
+    assetPath: '/certificates/microsoft-certified-associate-badge.svg',
+    assetType: 'badge',
+    featured: true,
+    verifyUrl: 'https://learn.microsoft.com/en-us/users/nandanks-3520/credentials/2fdd7332fcf9767c',
+    tags: ['Azure Databricks', 'Unity Catalog', 'Data Engineering', 'Associate'],
+  },
   {
     id: 'ms-fabric-analytics',
     title: 'Microsoft Certified: Fabric Analytics Engineer Associate',
@@ -157,7 +185,7 @@ export default function Certifications() {
           <div>
             <h2 className="section-title !mb-2">Verified Credentials &amp; Certifications</h2>
             <p className="text-[var(--text-sec)] text-base max-w-2xl">
-              Industry-recognized certifications in Microsoft Fabric, Databricks Lakehouse engineering, AI/BI analytics, and competitive technical challenges.
+              Industry-recognized Microsoft certifications in Fabric, Azure Databricks, and SQL AI, alongside Databricks Lakehouse engineering credentials and competitive technical challenges.
             </p>
           </div>
 
@@ -185,81 +213,105 @@ export default function Certifications() {
         </div>
 
         {/* Flagship Microsoft Certification Spotlight */}
-        {(filter === 'all' || filter === 'cloud') && featuredCerts.map((featuredCert) => (
-          <div key={featuredCert.id} className="cert-featured-card mb-8">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="space-y-3 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-[var(--radius-sm)] bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--accent-border)]">
-                    <ShieldCheck size={14} />
-                    <span>Flagship Industry Certification</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
-                    <BadgeCheck size={14} />
-                    <span>Online Verifiable</span>
-                  </span>
+        {(filter === 'all' || filter === 'cloud') && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            {featuredCerts.map((featuredCert) => (
+              <div key={featuredCert.id} className="cert-featured-card flex flex-col justify-between gap-5">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                  <div className="space-y-2.5 flex-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-[var(--radius-sm)] bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--accent-border)]">
+                        <ShieldCheck size={14} />
+                        <span>Flagship Certification</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
+                        <BadgeCheck size={14} />
+                        <span>Online Verifiable</span>
+                      </span>
+                    </div>
+
+                    <h3 className="text-lg md:text-xl font-bold text-[var(--text-primary)] leading-snug">
+                      {featuredCert.title}
+                    </h3>
+
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--text-sec)]">
+                      <span className="font-semibold text-[var(--text-primary)]">{featuredCert.issuer}</span>
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar size={13} className="text-[var(--accent)]" />
+                        Earned: {featuredCert.date}
+                        {featuredCert.validUntil && ` \u2022 Valid until ${featuredCert.validUntil}`}
+                      </span>
+                      {featuredCert.credentialId && (
+                        <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border)]">
+                          ID: {featuredCert.credentialId}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="shrink-0">
+                    {featuredCert.assetType === 'image' ? (
+                      <button
+                        type="button"
+                        onClick={() => setPreviewCert(featuredCert)}
+                        className="group relative w-36 h-24 rounded-[var(--radius-sm)] overflow-hidden border border-[var(--border)] bg-[var(--bg-secondary)] shadow-sm hover:border-[var(--accent)] transition-all"
+                        aria-label={`Preview ${featuredCert.title}`}
+                      >
+                        <img
+                          src={featuredCert.assetPath}
+                          alt={featuredCert.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          loading="lazy"
+                        />
+                        <span className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-semibold gap-1.5">
+                          <Eye size={14} />
+                          Preview
+                        </span>
+                      </button>
+                    ) : (
+                      <a
+                        href={featuredCert.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group relative w-36 h-24 rounded-[var(--radius-sm)] p-2 overflow-hidden border border-[var(--border)] bg-[var(--bg-secondary)] shadow-sm hover:border-[var(--accent)] transition-all flex items-center justify-center"
+                        aria-label={`Verify ${featuredCert.title} on Microsoft Learn`}
+                      >
+                        <img
+                          src={featuredCert.assetPath}
+                          alt={`${featuredCert.title} badge`}
+                          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                          loading="lazy"
+                        />
+                      </a>
+                    )}
+                  </div>
                 </div>
 
-                <h3 className="text-xl md:text-2xl font-bold text-[var(--text-primary)]">
-                  {featuredCert.title}
-                </h3>
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)]">
+                  <div className="flex flex-wrap gap-1.5">
+                    {featuredCert.tags.map((tag) => (
+                      <span key={tag} className="stack-tag">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
 
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[var(--text-sec)]">
-                  <span className="font-semibold text-[var(--text-primary)]">{featuredCert.issuer}</span>
-                  <span className="inline-flex items-center gap-1">
-                    <Calendar size={13} className="text-[var(--accent)]" />
-                    Earned: {featuredCert.date} &bull; Valid until {featuredCert.validUntil}
-                  </span>
-                  {featuredCert.credentialId && (
-                    <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border)]">
-                      ID: {featuredCert.credentialId}
-                    </span>
+                  {featuredCert.verifyUrl && (
+                    <a
+                      href={featuredCert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline shrink-0"
+                    >
+                      <ExternalLink size={14} />
+                      <span>Verify on Microsoft Learn</span>
+                    </a>
                   )}
                 </div>
-
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {featuredCert.tags.map((tag) => (
-                    <span key={tag} className="stack-tag">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {featuredCert.verifyUrl && (
-                  <a
-                    href={featuredCert.verifyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline"
-                  >
-                    <ExternalLink size={14} />
-                    <span>Verify on Microsoft Learn</span>
-                  </a>
-                )}
               </div>
-
-              <div className="flex items-center gap-4 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setPreviewCert(featuredCert)}
-                  className="group relative w-44 h-28 rounded-[var(--radius-sm)] overflow-hidden border border-[var(--border)] bg-[var(--bg-secondary)] shadow-sm hover:border-[var(--accent)] transition-all"
-                  aria-label={`Preview ${featuredCert.title}`}
-                >
-                  <img
-                    src={featuredCert.assetPath}
-                    alt={featuredCert.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    loading="lazy"
-                  />
-                  <span className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-semibold gap-1.5">
-                    <Eye size={14} />
-                    Preview
-                  </span>
-                </button>
-              </div>
-            </div>
+            ))}
           </div>
-        ))}
+        )}
 
         {/* Certificates Grid */}
         <div className="certifications-grid">

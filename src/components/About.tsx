@@ -17,8 +17,10 @@ export default function About() {
             <p className="text-[var(--text-primary)] text-lg font-medium">
               I am a <strong>Software &amp; Data Engineer</strong> and MCA graduate from{' '}
               <strong className="text-[var(--text-primary)]">CMR Institute of Technology, Bengaluru</strong> (CGPA: 8.84),
-              certified as a <strong className="text-[var(--text-primary)]">Microsoft Fabric Data Engineer</strong> and{' '}
-              <strong className="text-[var(--text-primary)]">Fabric Analytics Engineer Associate</strong>.
+              holding four Microsoft Certified Associate credentials across{' '}
+              <strong className="text-[var(--text-primary)]">Fabric Data &amp; Analytics</strong>,{' '}
+              <strong className="text-[var(--text-primary)]">Azure Databricks</strong>, and{' '}
+              <strong className="text-[var(--text-primary)]">SQL AI</strong>.
             </p>
 
             <p>
@@ -112,10 +114,10 @@ export default function About() {
               </div>
 
               <div className="spec-row">
-                <span className="spec-label">Certification</span>
+                <span className="spec-label">Certifications</span>
                 <div className="spec-value">
-                  Microsoft Certified<br />
-                  <span className="text-xs text-[var(--text-muted)]">Fabric Data &amp; Analytics Engineer Associate</span>
+                  4&times; Microsoft Certified Associate<br />
+                  <span className="text-xs text-[var(--text-muted)]">Fabric &bull; Azure Databricks &bull; SQL AI</span>
                 </div>
               </div>
 
